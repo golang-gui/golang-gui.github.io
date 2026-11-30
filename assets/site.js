@@ -66,18 +66,17 @@
 }
 
 for (const gallery of document.querySelectorAll("[data-gallery]")) {
-  const switcher = gallery.querySelector(".platform-switch");
+  const toolbar = gallery.querySelector(".gallery-toolbar");
+  const context = gallery.querySelector("[data-gallery-meta]");
   const buttons = Array.from(gallery.querySelectorAll("[data-platform]"));
   const figures = Array.from(gallery.querySelectorAll("[data-screen]"));
-  const controls = gallery.querySelector(".gallery-controls");
-  const previous = gallery.querySelector("[data-carousel-prev]");
-  const next = gallery.querySelector("[data-carousel-next]");
+  const captions = figures.map((figure) => figure.querySelector("[data-example-meta]"));
   const toggle = gallery.querySelector("[data-carousel-toggle]");
   const status = gallery.querySelector("[data-gallery-status]");
   const stage = gallery.querySelector(".screenshots");
   if (
-    !switcher || !buttons.length || !figures.length || !controls ||
-    !previous || !next || !toggle || !status || !stage
+    !toolbar || !context || !buttons.length || !figures.length ||
+    !captions.every(Boolean) || !toggle || !status || !stage
   ) continue;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,7 +93,7 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
       !playing || hovered || touchStart || !visible || document.hidden ||
       gallery.contains(document.activeElement)
     ) return;
-    timer = window.setTimeout(() => select(current + 1), 5500);
+    timer = window.setTimeout(() => select(current + 1), 3500);
   };
   const select = (index, announce = false) => {
     current = (index + figures.length) % figures.length;
@@ -108,8 +107,9 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
     for (const [i, figure] of figures.entries()) {
       figure.hidden = i !== current;
     }
+    context.replaceChildren(captions[current]);
     const count = `${String(current + 1).padStart(2, "0")} / ${String(figures.length).padStart(2, "0")}`;
-    if (announce) status.textContent = `${platform} · ${count}`;
+    if (announce) status.textContent = `${figures[current].dataset.label || platform} · ${count}`;
     schedule();
   };
   const updatePlayback = () => {
@@ -130,16 +130,15 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
     figure.setAttribute("aria-roledescription", gallery.dataset.slideRole);
     figure.setAttribute(
       "aria-label",
-      `${figure.dataset.screen} · ${i + 1} / ${figures.length}`,
+      `${figure.dataset.label || figure.dataset.screen} · ${i + 1} / ${figures.length}`,
     );
   }
   // Load every image before its first automatic appearance.
   for (const image of stage.querySelectorAll("img")) image.loading = "eager";
-  switcher.hidden = false;
-  controls.hidden = false;
   gallery.classList.add("gallery-ready");
   select(0);
   updatePlayback();
+  toolbar.hidden = false;
 
   for (const button of buttons) {
     button.addEventListener("click", () => {
@@ -149,15 +148,13 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
       );
     });
   }
-  previous.addEventListener("click", () => select(current - 1, true));
-  next.addEventListener("click", () => select(current + 1, true));
   toggle.addEventListener("click", () => {
     playing = !playing;
     updatePlayback();
   });
   gallery.addEventListener("keydown", (event) => {
     if (
-      !event.target.closest("button") || event.altKey || event.ctrlKey ||
+      !event.target.closest("[data-platform]") || event.altKey || event.ctrlKey ||
       event.metaKey || event.shiftKey
     ) return;
     const destinations = {
@@ -169,6 +166,7 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
     if (!Object.hasOwn(destinations, event.key)) return;
     event.preventDefault();
     select(destinations[event.key], true);
+    buttons.find((button) => button.dataset.platform === figures[current].dataset.screen)?.focus();
   });
   gallery.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
@@ -245,4 +243,36 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       status.textContent = document.body.dataset.copyFailed;
     }
   });
+}
+
+// Demo platform selection changes the screenshot and download together, without a timer.
+for (const demo of document.querySelectorAll("[data-demo]")) {
+  const buttons = Array.from(demo.querySelectorAll("[data-demo-platform]"));
+  const panels = Array.from(demo.querySelectorAll("[data-demo-panel]"));
+  const previews = Array.from(demo.querySelectorAll("[data-demo-preview]"));
+  const switcher = demo.querySelector(".demo-switch");
+  const status = demo.querySelector("[data-demo-status]");
+  if (!buttons.length || buttons.length !== panels.length || buttons.length !== previews.length || !switcher) continue;
+  const select = (platform, announce = false) => {
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.demoPlatform === platform));
+    for (const panel of panels) panel.hidden = panel.dataset.demoPanel !== platform;
+    for (const preview of previews) preview.hidden = preview.dataset.demoPreview !== platform;
+    if (announce && status) status.textContent = `${platform} Demo`;
+  };
+  const system = navigator.userAgentData?.platform || navigator.platform || "";
+  const initial = /mac/i.test(system) ? "macOS" : /linux/i.test(system) && !/android/i.test(navigator.userAgent) ? "Linux" : "Windows";
+  select(initial);
+  demo.classList.add("demo-ready");
+  switcher.hidden = false;
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener("click", () => select(button.dataset.demoPlatform, true));
+    button.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const indices = { ArrowLeft: (index + buttons.length - 1) % buttons.length, ArrowRight: (index + 1) % buttons.length, Home: 0, End: buttons.length - 1 };
+      if (!Object.hasOwn(indices, event.key)) return;
+      event.preventDefault();
+      buttons[indices[event.key]].focus();
+      select(buttons[indices[event.key]].dataset.demoPlatform, true);
+    });
+  }
 }

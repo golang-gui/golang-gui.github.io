@@ -3,15 +3,22 @@
   <div class="hero-copy">
     <h1>{{.T "heroTitle"}}</h1>
     <p class="hero-lead">{{.T "heroLead"}}</p>
-    <div class="hero-actions"><a class="button" href="{{.StartPath}}">{{.T "heroStart"}}</a><a class="button button-outline" href="#demo">{{.T "heroDemo"}}</a></div>
+    <div class="hero-actions"><a class="button" href="https://github.com/golang-gui/goui">{{.T "heroGitHub"}} <span aria-hidden="true">↗</span></a><a class="button button-outline" href="{{.StartPath}}">{{.T "heroStart"}}</a></div>
   </div>
   <div class="showcase" data-gallery data-carousel-role="{{.T "screenshotCarouselRole"}}" data-slide-role="{{.T "screenshotSlideRole"}}" aria-label="{{.T "screenshotLabel"}}">
-    <div class="screenshots" id="screenshot-stage" aria-live="off">{{range .Screenshots}}<figure data-screen="{{.Platform}}"><a class="screenshot-image" href="/assets/{{.File}}" aria-label="{{$.T "screenshotOpen"}} · {{.Platform}}"><img src="/assets/{{.File}}" alt="{{$.T "screenshotAlt"}} {{.Platform}}" width="{{.Width}}" height="{{.Height}}" {{if eq .Platform "Windows"}}fetchpriority="high"{{else}}loading="lazy"{{end}}></a><figcaption>{{.Platform}}</figcaption></figure>{{end}}</div>
-    <div class="gallery-toolbar">
-      <div class="platform-switch" role="group" aria-label="{{.T "screenshotLabel"}}" hidden>{{range .Screenshots}}<button type="button" data-platform="{{.Platform}}" aria-controls="screenshot-stage" aria-pressed="false">{{.Platform}}</button>{{end}}</div>
-      <div class="gallery-controls" role="group" aria-label="{{.T "screenshotControls"}}" hidden>
-        <button class="gallery-control" type="button" data-carousel-prev aria-label="{{.T "screenshotPrevious"}}" aria-controls="screenshot-stage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-        <button class="gallery-control" type="button" data-carousel-next aria-label="{{.T "screenshotNext"}}" aria-controls="screenshot-stage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    <div class="screenshots" id="screenshot-stage" aria-live="off">
+      {{range $i, $example := .Examples}}<figure data-screen="{{.ID}}" data-label="{{$.T .TitleKey}}">
+        <a class="screenshot-image" href="{{.Source}}" aria-label="{{$.T "exampleSource"}} · {{$.T .TitleKey}}"><img src="/assets/{{.File}}" alt="{{$.T "exampleAlt"}} · {{$.T .TitleKey}} · {{.Platform}}" width="{{.Width}}" height="{{.Height}}" {{if eq $i 0}}fetchpriority="high"{{else}}loading="lazy"{{end}}></a>
+        <figcaption class="example-caption">
+          <span>{{$.T .TitleKey}}</span>
+          <span class="example-meta" data-example-meta><span>{{.Platform}}</span><a href="{{.Source}}">{{$.T "exampleSource"}} <span aria-hidden="true">↗</span></a></span>
+        </figcaption>
+      </figure>{{end}}
+    </div>
+    <div class="gallery-toolbar" hidden>
+      <div class="screenshot-switch gallery-switch" role="group" aria-label="{{.T "screenshotLabel"}}">{{range .Examples}}<button type="button" data-platform="{{.ID}}" aria-controls="screenshot-stage" aria-pressed="false">{{$.T (printf "%sShort" .TitleKey)}}</button>{{end}}</div>
+      <div class="gallery-context">
+        <span data-gallery-meta></span>
         <button class="gallery-control" type="button" data-carousel-toggle data-play-label="{{.T "screenshotPlay"}}" data-pause-label="{{.T "screenshotPause"}}" aria-label="{{.T "screenshotPause"}}" title="{{.T "screenshotPause"}}" aria-controls="screenshot-stage"><span data-pause-icon aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></span><span data-play-icon aria-hidden="true" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7z"/></svg></span></button>
       </div>
     </div>
@@ -43,11 +50,28 @@
 </section>
 
 <section class="section section-white" id="demo">
-  <div class="container">
-    <div class="section-heading"><h2>{{.T "downloadTitle"}}</h2><p>{{.T "downloadLead"}}</p></div>
-    <div class="downloads">{{range .Downloads}}<article class="download-card"><div class="download-platform"><h3>{{.Platform}}</h3></div><p>{{.Target}}</p><p class="download-size"><strong>{{.Size}}</strong> <span>{{$.T "downloadSize"}}</span></p><a class="button button-outline" href="{{.URL}}">{{$.T "download"}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a></article>{{end}}</div>
-    <div class="download-details"><p>{{.T "downloadNotes"}}</p><div><a href="{{.Checksums}}">{{.T "checksum"}}</a><a href="{{.DemoURL}}">{{.DemoVersion}} · {{.T "releaseNotes"}}</a><span>{{.T "releaseStatus"}} {{.DemoPublished}}</span></div></div>
-    <aside class="measurement"><h3>{{.T "measurementTitle"}}</h3><p>{{.T "measurementText"}}</p></aside>
+  <div class="container demo-browser" data-demo>
+    <div class="demo-copy">
+      <h2>{{.T "downloadTitle"}}</h2>
+      <p>{{.T "downloadLead"}}</p>
+      <div class="screenshot-switch demo-switch" role="group" aria-label="{{.T "demoPlatformLabel"}}" hidden>{{range .Downloads}}<button type="button" data-demo-platform="{{.Platform}}" aria-controls="demo-{{.Platform}} demo-preview-{{.Platform}}" aria-pressed="false">{{.Platform}}</button>{{end}}</div>
+      {{range .Downloads}}<div class="demo-panel" data-demo-panel="{{.Platform}}" id="demo-{{.Platform}}">
+        <a class="button" href="{{.URL}}">{{$.T "downloadFor"}} {{.Platform}} <span aria-hidden="true">↓</span></a>
+        <p class="demo-meta">{{.Target}} · {{.Size}}</p>
+        <details class="demo-instructions">
+          <summary>{{$.T "demoInstructions"}}</summary>
+          <p>{{if eq .Platform "Windows"}}{{$.T "demoWindowsNote"}}{{else if eq .Platform "macOS"}}{{$.T "demoMacNote"}}{{else}}{{$.T "demoLinuxNote"}}{{end}}</p>
+          <div class="demo-release"><a href="{{$.DemoURL}}">{{$.DemoVersion}} · {{$.T "releaseNotes"}}</a><a href="{{$.Checksums}}">{{$.T "checksum"}}</a></div>
+        </details>
+      </div>{{end}}
+    </div>
+    <div class="demo-previews">
+      {{range .Screenshots}}<figure class="demo-preview" data-demo-preview="{{.Platform}}" id="demo-preview-{{.Platform}}">
+        <a class="demo-image" href="/assets/{{.File}}" aria-label="{{$.T "screenshotOpen"}} · {{.Platform}}"><img src="/assets/{{.File}}" alt="{{$.T "screenshotAlt"}} {{.Platform}}" width="{{.Width}}" height="{{.Height}}" loading="lazy"></a>
+        <figcaption>{{.Platform}}</figcaption>
+      </figure>{{end}}
+    </div>
+    <span class="sr-only" data-demo-status role="status" aria-live="polite"></span>
   </div>
 </section>
 
@@ -55,6 +79,7 @@
   <div class="section-heading"><h2>{{.T "featuresTitle"}}</h2><p>{{.T "featuresLead"}}</p></div>
   <div class="feature-grid">{{range .Features}}<article class="feature"><h3>{{.Title}}</h3><p>{{.Text}}</p></article>{{end}}</div>
   <div class="architecture"><div><h3>{{.T "architectureTitle"}}</h3><p>{{.T "architectureLead"}}</p></div><dl><div><dt>ui</dt><dd>{{.T "layerUI"}}</dd></div><div><dt>gui</dt><dd>{{.T "layerGUI"}}</dd></div><div><dt>platform</dt><dd>{{.T "layerPlatform"}}</dd></div></dl></div>
+  <details class="feature-measurement"><summary>{{.T "measurementSummary"}}</summary><p>{{.T "measurementText"}}</p></details>
 </section>
 
 <section class="section section-white">
@@ -64,5 +89,5 @@
 
 <section class="section container faq-section"><div class="section-heading"><h2>{{.T "faqTitle"}}</h2></div><div class="faq">{{range .FAQs}}<details><summary>{{.Title}}</summary><p>{{.Text}}</p></details>{{end}}</div></section>
 
-<section class="container final-cta"><img src="/assets/goui-mark.svg" alt="" width="76" height="76" loading="lazy"><div><h2>{{.T "ctaTitle"}}</h2><p>{{.T "ctaText"}}</p></div><a class="button" href="{{.StartPath}}">{{.T "navStart"}} <span aria-hidden="true">→</span></a></section>
+<section class="container final-cta"><img src="/assets/goui-mark.svg" alt="" width="76" height="76" loading="lazy"><div><h2>{{.T "ctaTitle"}}</h2><p>{{.T "ctaText"}}</p></div><a class="button" href="https://github.com/golang-gui/goui"><span aria-hidden="true">☆</span> {{.T "ctaGitHub"}}</a></section>
 {{end}}

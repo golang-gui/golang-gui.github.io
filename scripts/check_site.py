@@ -36,6 +36,8 @@ class Page(HTMLParser):
         self.alternates = {}
         self.images = []
         self.screens = []
+        self.demo_panels = []
+        self.demo_previews = []
         self.scripts = []
         self.theme_colors = []
         self.theme_toggle = False
@@ -72,6 +74,10 @@ class Page(HTMLParser):
             self.images.append(attrs)
         if tag == "figure" and "data-screen" in attrs:
             self.screens.append(attrs)
+        if "data-demo-panel" in attrs:
+            self.demo_panels.append(attrs)
+        if tag == "figure" and "data-demo-preview" in attrs:
+            self.demo_previews.append(attrs)
         if tag == "script":
             if attrs.get("type") == "application/ld+json":
                 self.json_text = []
@@ -137,9 +143,18 @@ def validate():
             check(not page.theme_toggle, f"{filename}: 404 must not have a theme toggle")
         if route in ("/", "/zh-cn/"):
             check([screen.get("data-screen") for screen in page.screens] ==
-                  ["Windows", "macOS", "Linux"], f"{filename}: missing platform screenshots")
+                  ["music", "monitor", "chat"], f"{filename}: missing application screenshots")
             check(all("hidden" not in screen for screen in page.screens),
                   f"{filename}: screenshots must be readable without JavaScript")
+            check([panel.get("data-demo-panel") for panel in page.demo_panels] ==
+                  ["Windows", "macOS", "Linux"], f"{filename}: missing demo downloads")
+            check(all("hidden" not in panel for panel in page.demo_panels),
+                  f"{filename}: demo downloads must be readable without JavaScript")
+            check([preview.get("data-demo-preview") for preview in page.demo_previews] ==
+                  [panel.get("data-demo-panel") for panel in page.demo_panels],
+                  f"{filename}: demo screenshots must match the download platforms")
+            check(all("hidden" not in preview for preview in page.demo_previews),
+                  f"{filename}: demo screenshots must be readable without JavaScript")
         for image in page.images:
             check("alt" in image, f"{filename}: image missing alt attribute")
             if image.get("src", "").endswith(".png"):

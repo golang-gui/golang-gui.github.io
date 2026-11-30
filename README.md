@@ -32,10 +32,10 @@ Open `http://localhost:8000/` for English or `http://localhost:8000/zh-cn/` for 
 JavaScript is loaded only on the GOUI landing pages and tutorials to enhance the
 screenshot carousel, code copying and the light/dark theme toggle. The 404 page loads no
 JavaScript. Disabling JavaScript keeps all content and ordinary navigation available,
-including all three platform screenshots; without JavaScript the theme follows the system
-`prefers-color-scheme` setting. The carousel advances every
-5.5 seconds, supports platform selection, previous/next controls, keyboard navigation
-and touch swipes, and includes a pause button. Hover, focus, hidden tabs and scrolling
+including the three application examples and all platform demo downloads; without JavaScript the theme follows the system
+`prefers-color-scheme` setting. The application carousel advances every
+3.5 seconds, supports example selection, keyboard navigation and touch swipes, and
+includes a pause button. Hover, focus, hidden tabs and scrolling
 out of view suspend playback; reduced-motion starts with autoplay off.
 
 The theme toggle in the header switches between light and dark modes and remembers the
@@ -43,8 +43,16 @@ choice in `localStorage`. On first visit the site follows the system preference.
 head script applies the stored or system theme before first paint to avoid a flash.
 
 The hero contains a heading, a readable description with No cgo and MIT, and two
-actions. Screenshots retain their original window shape without surrounding cards;
-platform and playback controls sit below the image. Maintained rendering dependencies
+actions. The hero rotates music, system monitor and messaging examples. Each screenshot
+links to its example source on GitHub.
+Screenshots retain their original window shape without surrounding cards.
+The toolbar below the image contains example names, the screenshot platform,
+a source link and playback control. The primary hero action opens GitHub, and
+the closing action invites visitors to star the project. The demo section pairs
+platform and download controls with the matching screenshot. The running notes,
+release and checksum links are available in a disclosure below the download.
+Platform selection is manual and initially follows the detected desktop platform.
+Build and memory measurements are with the feature details. Maintained rendering dependencies
 are mentioned in the footer. Release information appears with the demo downloads.
 
 ## Maintain HTML and translations

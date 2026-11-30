@@ -50,12 +50,18 @@ type Screenshot struct {
 	Width, Height  int
 }
 
+type AppExample struct {
+	ID, TitleKey, Platform, File, Source string
+	Width, Height                        int
+}
+
 type Page struct {
 	Locale
 	Release
 	Kind, Path, Title, Description, HomePath, StartPath, OtherPath string
 	Canonical, EnglishURL, ChineseURL, OtherLabel                  string
 	StructuredData                                                 template.JS
+	Examples                                                       []AppExample
 	Screenshots                                                    []Screenshot
 	Example, Install, Build, WindowsBuild                          string
 }
@@ -146,6 +152,11 @@ func load(root string) ([]Page, error) {
 		}
 		screenshots = append(screenshots, Screenshot{platform, file, config.Width, config.Height})
 	}
+	examples := []AppExample{
+		{"music", "exampleMusic", "macOS", "music.png", projectURL + "/tree/" + release.Version + "/example/music", 1100, 720},
+		{"monitor", "exampleMonitor", "Linux / X11", "monitor.png", projectURL + "/tree/" + release.Version + "/example/monitor", 1080, 780},
+		{"chat", "exampleChat", "Windows", "chat.png", projectURL + "/tree/" + release.Version + "/example/chat", 1042, 721},
+	}
 	var pages []Page
 	for _, locale := range []Locale{en, zh} {
 		home, start, otherHome, otherStart, otherLabel := "/", "/getting-started/", "/zh-cn/", "/zh-cn/getting-started/", "中文"
@@ -168,7 +179,7 @@ func load(root string) ([]Page, error) {
 				Title: locale.Text[kind+"Title"], Description: locale.Text[kind+"Description"],
 				HomePath: home, StartPath: start, OtherPath: otherPath, OtherLabel: otherLabel,
 				Canonical: baseURL + pagePath, EnglishURL: enURL, ChineseURL: zhURL,
-				Screenshots: screenshots, Example: string(example),
+				Examples: examples, Screenshots: screenshots, Example: string(example),
 				Install:      "mkdir hello-goui\ncd hello-goui\ngo mod init example.com/hello-goui\ngo get github.com/golang-gui/goui@" + release.Version,
 				Build:        "CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o hello-goui .\n./hello-goui",
 				WindowsBuild: "$env:CGO_ENABLED='0'\ngo build -trimpath -ldflags=\"-s -w -H=windowsgui\" -o hello-goui.exe .\n.\\hello-goui.exe",
