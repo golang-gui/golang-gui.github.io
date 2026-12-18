@@ -1,35 +1,35 @@
 {
-  "Version": "v0.8.2",
-  "Published": "2026-11-27",
-  "URL": "https://github.com/golang-gui/goui/releases/tag/v0.8.2",
-  "DemoVersion": "v0.8.2",
-  "DemoPublished": "2026-11-27",
-  "DemoURL": "https://github.com/golang-gui/goui/releases/tag/v0.8.2",
-  "Checksums": "https://github.com/golang-gui/goui/releases/download/v0.8.2/SHA256SUMS",
+  "Version": "v0.8.5",
+  "Published": "2026-12-18",
+  "URL": "https://github.com/golang-gui/goui/releases/tag/v0.8.5",
+  "DemoVersion": "v0.8.5",
+  "DemoPublished": "2026-12-18",
+  "DemoURL": "https://github.com/golang-gui/goui/releases/tag/v0.8.5",
+  "Checksums": "https://github.com/golang-gui/goui/releases/download/v0.8.5/SHA256SUMS",
   "Downloads": [
     {
       "Platform": "Windows",
       "Target": "x64 · EXE",
-      "File": "goui-demo-v0.8.2-windows-amd64.exe",
-      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-windows-amd64.exe",
-      "Bytes": 11971072,
-      "SHA256": "212eb91124cea1ee98d86064e63bab5792e5a6a428185933cbb45a0c9a7b1faa"
+      "File": "goui-demo-v0.8.5-windows-amd64.exe",
+      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-windows-amd64.exe",
+      "Bytes": 13229056,
+      "SHA256": "8724a9e06e0723a9b7f1713b404550022565ae02b6aa452257d8142a697ada47"
     },
     {
       "Platform": "macOS",
       "Target": "Apple Silicon · .app ZIP",
-      "File": "goui-demo-v0.8.2-darwin-arm64.zip",
-      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-darwin-arm64.zip",
-      "Bytes": 4103906,
-      "SHA256": "400b208cee567353db96e68e78264743ff1b6518dce570a8dad4f066696c9a3d"
+      "File": "goui-demo-v0.8.5-darwin-arm64.zip",
+      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-darwin-arm64.zip",
+      "Bytes": 4614238,
+      "SHA256": "390356b787e4bae8c82060f97f7e6a37ffd3a34774f48d9732fd5e69c1d5f09d"
     },
     {
       "Platform": "Linux",
       "Target": "x64 · X11",
-      "File": "goui-demo-v0.8.2-linux-amd64",
-      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-linux-amd64",
-      "Bytes": 12775716,
-      "SHA256": "4b52c336342346d4b9ec23fe2340702f70c32f9c5b284c386f683034df0c2e47"
+      "File": "goui-demo-v0.8.5-linux-amd64",
+      "URL": "https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-linux-amd64",
+      "Bytes": 13992228,
+      "SHA256": "75f75512962a0c9d347b89e17cad2a89dcbfde9b69199eec47066a2069942ac8"
     }
   ]
 }

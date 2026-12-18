@@ -33,7 +33,7 @@
 (function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t})();
 </script>
   <script src="/assets/site.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@id":"https://golang-gui.github.io/#project","@type":"SoftwareSourceCode","author":{"@type":"Organization","name":"golang-gui","url":"https://golang-gui.github.io/"},"codeRepository":"https://github.com/golang-gui/goui","description":"Build lightweight, modern desktop apps in Go with GOUI. A native Golang GUI framework for Windows, macOS and Linux, without cgo, GCC or a browser engine. Ships an AI skill, semantic UI snapshots for plain-text models, and an opt-in local automation protocol.","license":"https://opensource.org/license/mit","name":"GOUI","programmingLanguage":"Go","runtimePlatform":"Windows, macOS, Linux / X11","url":"https://golang-gui.github.io/","version":"v0.8.2"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@id":"https://golang-gui.github.io/#project","@type":"SoftwareSourceCode","author":{"@type":"Organization","name":"golang-gui","url":"https://golang-gui.github.io/"},"codeRepository":"https://github.com/golang-gui/goui","description":"Build lightweight, modern desktop apps in Go with GOUI. A native Golang GUI framework for Windows, macOS and Linux, without cgo, GCC or a browser engine. Ships an AI skill, semantic UI snapshots for plain-text models, and an opt-in local automation protocol.","license":"https://opensource.org/license/mit","name":"GOUI","programmingLanguage":"Go","runtimePlatform":"Windows, macOS, Linux / X11","url":"https://golang-gui.github.io/","version":"v0.8.5"}</script>
 </head>
 <body data-copy-label="Copy" data-copied-label="Copied" data-copy-failed="Copy unavailable. Select the code and copy it manually.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,22 +72,22 @@ Entirely in Go.</h1>
   <div class="showcase" data-gallery data-carousel-role="carousel" data-slide-role="slide" aria-label="Choose an application example">
     <div class="screenshots" id="screenshot-stage" aria-live="off">
       <figure data-screen="music" data-label="Music player">
-        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.2/example/music" aria-label="Source · Music player"><img src="/assets/music.png" alt="GOUI application example · Music player · macOS" width="1100" height="720" fetchpriority="high"></a>
+        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.5/example/music" aria-label="Source · Music player"><img src="/assets/music.png" alt="GOUI application example · Music player · macOS" width="1100" height="720" fetchpriority="high"></a>
         <figcaption class="example-caption">
           <span>Music player</span>
-          <span class="example-meta" data-example-meta><span>macOS</span><a href="https://github.com/golang-gui/goui/tree/v0.8.2/example/music">Source <span aria-hidden="true">↗</span></a></span>
+          <span class="example-meta" data-example-meta><span>macOS</span><a href="https://github.com/golang-gui/goui/tree/v0.8.5/example/music">Source <span aria-hidden="true">↗</span></a></span>
         </figcaption>
       </figure><figure data-screen="monitor" data-label="System monitor">
-        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.2/example/monitor" aria-label="Source · System monitor"><img src="/assets/monitor.png" alt="GOUI application example · System monitor · Linux / X11" width="1080" height="780" loading="lazy"></a>
+        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.5/example/monitor" aria-label="Source · System monitor"><img src="/assets/monitor.png" alt="GOUI application example · System monitor · Linux / X11" width="1080" height="780" loading="lazy"></a>
         <figcaption class="example-caption">
           <span>System monitor</span>
-          <span class="example-meta" data-example-meta><span>Linux / X11</span><a href="https://github.com/golang-gui/goui/tree/v0.8.2/example/monitor">Source <span aria-hidden="true">↗</span></a></span>
+          <span class="example-meta" data-example-meta><span>Linux / X11</span><a href="https://github.com/golang-gui/goui/tree/v0.8.5/example/monitor">Source <span aria-hidden="true">↗</span></a></span>
         </figcaption>
       </figure><figure data-screen="chat" data-label="Messaging client">
-        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.2/example/chat" aria-label="Source · Messaging client"><img src="/assets/chat.png" alt="GOUI application example · Messaging client · Windows" width="1042" height="721" loading="lazy"></a>
+        <a class="screenshot-image" href="https://github.com/golang-gui/goui/tree/v0.8.5/example/chat" aria-label="Source · Messaging client"><img src="/assets/chat.png" alt="GOUI application example · Messaging client · Windows" width="1042" height="721" loading="lazy"></a>
         <figcaption class="example-caption">
           <span>Messaging client</span>
-          <span class="example-meta" data-example-meta><span>Windows</span><a href="https://github.com/golang-gui/goui/tree/v0.8.2/example/chat">Source <span aria-hidden="true">↗</span></a></span>
+          <span class="example-meta" data-example-meta><span>Windows</span><a href="https://github.com/golang-gui/goui/tree/v0.8.5/example/chat">Source <span aria-hidden="true">↗</span></a></span>
         </figcaption>
       </figure>
     </div>
@@ -109,7 +109,7 @@ Entirely in Go.</h1>
 </section>
 
 <section class="section section-ink">
-  <div class="container code-section"><div class="code-copy"><h2>A window in a few lines.</h2><p>A window is an ordinary Go value. This complete app opens a native window — run it, then grow from here.</p><div class="install-line"><code><span class="tok-nb">go</span><span class="tok-w"> </span><span class="tok-nt">get</span><span class="tok-w"> </span><span class="tok-nv">github.com/golang-gui/goui</span><span class="tok-p">@</span><span class="tok-nt">v0.8.2</span></code></div><a class="text-link" href="/getting-started/">Follow the complete tutorial <span aria-hidden="true">→</span></a></div><div class="code-block"><div class="code-toolbar"><span>main.go</span><button type="button" data-copy hidden>Copy</button></div><pre><code><span class="tok-kn">package</span><span class="tok-w"> </span><span class="tok-nx">main</span><span class="tok-w">
+  <div class="container code-section"><div class="code-copy"><h2>A window in a few lines.</h2><p>A window is an ordinary Go value. This complete app opens a native window — run it, then grow from here.</p><div class="install-line"><code><span class="tok-nb">go</span><span class="tok-w"> </span><span class="tok-nt">get</span><span class="tok-w"> </span><span class="tok-nv">github.com/golang-gui/goui</span><span class="tok-p">@</span><span class="tok-nt">v0.8.5</span></code></div><a class="text-link" href="/getting-started/">Follow the complete tutorial <span aria-hidden="true">→</span></a></div><div class="code-block"><div class="code-toolbar"><span>main.go</span><button type="button" data-copy hidden>Copy</button></div><pre><code><span class="tok-kn">package</span><span class="tok-w"> </span><span class="tok-nx">main</span><span class="tok-w">
 </span><span class="tok-w">
 </span><span class="tok-kn">import</span><span class="tok-w"> </span><span class="tok-s">&#34;github.com/golang-gui/goui/ui&#34;</span><span class="tok-w">
 </span><span class="tok-w">
@@ -130,9 +130,9 @@ Entirely in Go.</h1>
     <pre><code>Install the GOUI application development skill following https://github.com/golang-gui/goui/blob/main/skills/INSTALL.md.</code></pre>
   </div>
   <div class="reasons">
-    <article><h3>One prompt to install the skill</h3><p>The official goui-app skill follows the Agent Skills format: send one install instruction to your coding tool and it gains GOUI application guidance. Whether a tool loads skills is decided by the tool itself. <a class="text-link" href="https://github.com/golang-gui/goui/blob/v0.8.2/skills/INSTALL.md">Install instructions <span aria-hidden="true">↗</span></a></p></article>
+    <article><h3>One prompt to install the skill</h3><p>The official goui-app skill follows the Agent Skills format: send one install instruction to your coding tool and it gains GOUI application guidance. Whether a tool loads skills is decided by the tool itself. <a class="text-link" href="https://github.com/golang-gui/goui/blob/v0.8.5/skills/INSTALL.md">Install instructions <span aria-hidden="true">↗</span></a></p></article>
     <article><h3>Semantics as plain text</h3><p>Every window publishes a semantic snapshot — role, text, bounds, focus, supported actions — as JSON a plain-text model can read, so understanding the UI does not require vision. <a class="text-link" href="#demo">See it in the demo <span aria-hidden="true">→</span></a></p></article>
-    <article><h3>Automation through real input</h3><p>The opt-in local gui/dev server lets agents read snapshots, dispatch pointer and key events, and commit text through the normal input path. An explicit import plus GOUI_DEV_ADDR enables it, so it never ships in release binaries. <a class="text-link" href="https://github.com/golang-gui/goui/blob/v0.8.2/gui/dev/doc.go">Protocol reference <span aria-hidden="true">↗</span></a></p></article>
+    <article><h3>Automation through real input</h3><p>The opt-in local gui/dev server lets agents read snapshots, dispatch pointer and key events, and commit text through the normal input path. An explicit import plus GOUI_DEV_ADDR enables it, so it never ships in release binaries. <a class="text-link" href="https://github.com/golang-gui/goui/blob/v0.8.5/gui/dev/doc.go">Protocol reference <span aria-hidden="true">↗</span></a></p></article>
   </div>
 </section>
 
@@ -140,31 +140,31 @@ Entirely in Go.</h1>
   <div class="container demo-browser" data-demo>
     <div class="demo-copy">
       <h2>Try the demo</h2>
-      <p>Try menus, data views, and text editing in GOUI.</p>
+      <p>Try filled sliders, mixed-script editing and popovers that follow a button as you scroll.</p>
       <div class="screenshot-switch demo-switch" role="group" aria-label="Choose a demo platform" hidden><button type="button" data-demo-platform="Windows" aria-controls="demo-Windows demo-preview-Windows" aria-pressed="false">Windows</button><button type="button" data-demo-platform="macOS" aria-controls="demo-macOS demo-preview-macOS" aria-pressed="false">macOS</button><button type="button" data-demo-platform="Linux" aria-controls="demo-Linux demo-preview-Linux" aria-pressed="false">Linux</button></div>
       <div class="demo-panel" data-demo-panel="Windows" id="demo-Windows">
-        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-windows-amd64.exe">Download for Windows <span aria-hidden="true">↓</span></a>
-        <p class="demo-meta">x64 · EXE · 11.42 MiB</p>
+        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-windows-amd64.exe">Download for Windows <span aria-hidden="true">↓</span></a>
+        <p class="demo-meta">x64 · EXE · 12.62 MiB</p>
         <details class="demo-instructions">
           <summary>Run and verify</summary>
           <p>Run the EXE on Windows x64. The download is not Authenticode-signed.</p>
-          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.2">v0.8.2 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.2/SHA256SUMS">SHA-256 checksums</a></div>
+          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.5">v0.8.5 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.5/SHA256SUMS">SHA-256 checksums</a></div>
         </details>
       </div><div class="demo-panel" data-demo-panel="macOS" id="demo-macOS">
-        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-darwin-arm64.zip">Download for macOS <span aria-hidden="true">↓</span></a>
-        <p class="demo-meta">Apple Silicon · .app ZIP · 3.91 MiB</p>
+        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-darwin-arm64.zip">Download for macOS <span aria-hidden="true">↓</span></a>
+        <p class="demo-meta">Apple Silicon · .app ZIP · 4.40 MiB</p>
         <details class="demo-instructions">
           <summary>Run and verify</summary>
           <p>Extract the ZIP and open GOUI Demo.app. Developer ID signed and notarized. ZIP size differs from executable size.</p>
-          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.2">v0.8.2 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.2/SHA256SUMS">SHA-256 checksums</a></div>
+          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.5">v0.8.5 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.5/SHA256SUMS">SHA-256 checksums</a></div>
         </details>
       </div><div class="demo-panel" data-demo-panel="Linux" id="demo-Linux">
-        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.2/goui-demo-v0.8.2-linux-amd64">Download for Linux <span aria-hidden="true">↓</span></a>
-        <p class="demo-meta">x64 · X11 · 12.18 MiB</p>
+        <a class="button" href="https://github.com/golang-gui/goui/releases/download/v0.8.5/goui-demo-v0.8.5-linux-amd64">Download for Linux <span aria-hidden="true">↓</span></a>
+        <p class="demo-meta">x64 · X11 · 13.34 MiB</p>
         <details class="demo-instructions">
           <summary>Run and verify</summary>
           <p>Requires X11 and system graphics/text libraries. Run chmod &#43;x on the downloaded file before opening it.</p>
-          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.2">v0.8.2 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.2/SHA256SUMS">SHA-256 checksums</a></div>
+          <div class="demo-release"><a href="https://github.com/golang-gui/goui/releases/tag/v0.8.5">v0.8.5 · Release notes</a><a href="https://github.com/golang-gui/goui/releases/download/v0.8.5/SHA256SUMS">SHA-256 checksums</a></div>
         </details>
       </div>
     </div>
@@ -186,17 +186,17 @@ Entirely in Go.</h1>
 
 <section class="section container" id="features">
   <div class="section-heading"><h2>Simple doesn&#39;t mean incomplete.</h2><p>GOUI provides the foundations and controls for small desktop apps, from utilities and note-taking tools to data-oriented workspaces.</p></div>
-  <div class="feature-grid"><article class="feature"><h3>Everyday controls</h3><p>Buttons, labels, icons, menus, grouped menu buttons, tooltips, list rows, dropdowns, check/radio buttons, switches and linear or circular progress indicators.</p></article><article class="feature"><h3>Editing that feels native</h3><p>Unicode text editing, CJK IME, selection, undo/redo, clipboard, shortcuts and Tab navigation. Triple-click selects the word or line; long paragraphs use bounded native layout windows.</p></article><article class="feature"><h3>Data and flexible layouts</h3><p>Constraint-based boxes, wrapping, scrolling, overlays, split views, virtualized lists, trees and tables with custom cells and adjustable columns.</p></article><article class="feature"><h3>Multi-window workspaces</h3><p>Reorder tabs, transfer them between windows, detach into a new window, and use native drag and drop.</p></article><article class="feature"><h3>Graphics and appearance</h3><p>Style-aware SVG icons, light/dark modes, accent colors, HiDPI, transparency, shadows and frame-driven animation.</p></article><article class="feature"><h3>System and developer tools</h3><p>File dialogs, file-access credentials, timers, system settings, URL/file opening, build tooling and opt-in semantic UI inspection.</p></article></div>
+  <div class="feature-grid"><article class="feature"><h3>Everyday controls</h3><p>Buttons, labels, icons, menus, grouped menu buttons, tooltips, list rows, dropdowns, check/radio buttons, switches, sliders and linear or circular progress indicators.</p></article><article class="feature"><h3>Editing that feels native</h3><p>Unicode text editing, CJK IME, selection, undo/redo, clipboard, shortcuts and Tab navigation. Triple-click selects the word or line; long paragraphs use bounded native layout windows.</p></article><article class="feature"><h3>Data and flexible layouts</h3><p>Constraint-based boxes, wrapping, scrolling, overlays, split views, virtualized lists, trees and tables with custom cells and adjustable columns.</p></article><article class="feature"><h3>Multi-window workspaces</h3><p>Reorder tabs, transfer them between windows, detach into a new window, and use native drag and drop.</p></article><article class="feature"><h3>Graphics and appearance</h3><p>Style-aware SVG icons, light/dark modes, accent colors, HiDPI, transparency, shadows and frame-driven animation.</p></article><article class="feature"><h3>System and developer tools</h3><p>File dialogs, file-access credentials, timers, system settings, URL/file opening, build tooling and opt-in semantic UI inspection.</p></article></div>
   <div class="architecture"><div><h3>Use only the layers you need.</h3><p>Learned from GTK4, Flutter, Qt, Avalonia and SwiftUI. Adapted to Go, rather than copied wholesale.</p></div><dl><div><dt>ui</dt><dd>Declarative views, composition and explicit update coordination</dd></div><div><dt>gui</dt><dd>Widgets, layouts, painting, events, focus and signals</dd></div><div><dt>platform</dt><dd>Native windows, input, drawing and typography</dd></div></dl></div>
   <details class="feature-measurement"><summary>Build size and memory measurements</summary><p>With Go 1.25.8, CGO_ENABLED=0, -trimpath and stripped symbols, the documented minimal app builds are 6.02–6.51 MiB. Linux/X11 Software 1x reference measurements report 28.6 MiB PSS for a minimal app and 46.2 MiB for the demo. These are development measurements—not release download sizes, Go heap sizes, or promises for every platform.</p></details>
 </section>
 
 <section class="section section-white">
   <div class="container platform-section"><div class="section-heading"><h2>Three desktops. Clear requirements.</h2><p>No cgo is a build property, not a claim that the application has no runtime dependencies.</p></div><div class="platform-list"><article><h3>Windows</h3><p>Windows x64 · Win32 windows · DirectWrite text · Direct2D, OpenGL or Software drawing.</p></article><article><h3>macOS</h3><p>macOS Apple Silicon · AppKit windows · Core Text · OpenGL or Software drawing. Signing and notarization remain application distribution steps.</p></article><article><h3>Linux</h3><p>Linux x64 · X11 · Pango/Cairo text · OpenGL or Software drawing. Needs native X11, GL, GLib, Fontconfig, Pango/Cairo and GTK runtime libraries. Wayland sessions require XWayland; behavior must be checked on the target desktop.</p></article></div></div>
-  <p class="container limitations">v0.8.2 APIs are still evolving. Touch, additional platforms and window systems, more application controls, and continued performance work are on the roadmap.</p>
+  <p class="container limitations">GOUI v0.8.5 APIs are still evolving. Android and iOS support is experimental. Demo downloads are available for the three desktop platforms above.</p>
 </section>
 
-<section class="section container faq-section"><div class="section-heading"><h2>A few useful answers.</h2></div><div class="faq"><details><summary>Is GOUI a web wrapper?</summary><p>No. GOUI draws widgets through native graphics backends and uses native text layout. It does not embed a browser engine.</p></details><details><summary>Do I need GCC or cgo?</summary><p>No C/C&#43;&#43; compiler is required to build your app. GOUI supports CGO_ENABLED=0 and binds native libraries at runtime. Runtime library requirements still apply.</p></details><details><summary>Can I cross-compile?</summary><p>Supported targets can be built with the Go toolchain without cgo. Packaging, signing and actual platform validation are separate steps; a successful build does not verify native behavior.</p></details><details><summary>Is everything in v0.8.2 stable?</summary><p>No. This release is intended for building small applications and gathering practical feedback. Public APIs continue to evolve; pin a version and review changes when upgrading.</p></details><details><summary>Can an AI agent read and operate my GOUI app?</summary><p>Yes, with three building blocks: install the official goui-app skill for guidance, read the semantic snapshot as plain text for UI state, and optionally enable the local gui/dev server for snapshot, event and text APIs through real input dispatch. Automation stays in development builds and does not ship to users.</p></details></div></section>
+<section class="section container faq-section"><div class="section-heading"><h2>A few useful answers.</h2></div><div class="faq"><details><summary>Is GOUI a web wrapper?</summary><p>No. GOUI draws widgets through native graphics backends and uses native text layout. It does not embed a browser engine.</p></details><details><summary>Do I need GCC or cgo?</summary><p>No C/C&#43;&#43; compiler is required to build your app. GOUI supports CGO_ENABLED=0 and binds native libraries at runtime. Runtime library requirements still apply.</p></details><details><summary>Can I cross-compile?</summary><p>Supported targets can be built with the Go toolchain without cgo. Packaging, signing and actual platform validation are separate steps; a successful build does not verify native behavior.</p></details><details><summary>Is everything in v0.8.5 stable?</summary><p>No. This release is intended for building small applications and gathering practical feedback. Public APIs continue to evolve; pin a version and review changes when upgrading.</p></details><details><summary>Can an AI agent read and operate my GOUI app?</summary><p>Yes, with three building blocks: install the official goui-app skill for guidance, read the semantic snapshot as plain text for UI state, and optionally enable the local gui/dev server for snapshot, event and text APIs through real input dispatch. Automation stays in development builds and does not ship to users.</p></details></div></section>
 
 <section class="container final-cta"><img src="/assets/goui-mark.svg" alt="" width="76" height="76" loading="lazy"><div><h2>Build with GOUI. Make it yours.</h2><p>Explore the source and examples on GitHub. Find GOUI useful? Give it a star.</p></div><a class="button" href="https://github.com/golang-gui/goui"><span aria-hidden="true">☆</span> Star on GitHub</a></section>
 
@@ -204,11 +204,11 @@ Entirely in Go.</h1>
   <footer class="site-footer">
     <div class="container footer-main">
       <div><a class="footer-brand" href="/">GOUI</a><p>Open-source native desktop tools for Go.</p></div>
-      <div class="footer-links"><a href="https://github.com/golang-gui/goui">GitHub</a><a href="https://pkg.go.dev/github.com/golang-gui/goui@v0.8.2">API</a><a href="https://github.com/golang-gui/golang-gui.github.io">Website source</a></div>
+      <div class="footer-links"><a href="https://github.com/golang-gui/goui">GitHub</a><a href="https://pkg.go.dev/github.com/golang-gui/goui@v0.8.5">API</a><a href="https://github.com/golang-gui/golang-gui.github.io">Website source</a></div>
     </div>
     <p class="container footer-dependencies">Maintained rendering dependencies: <a href="https://github.com/golang-gui/nanovgo">nanovgo</a> (OpenGL) and <a href="https://github.com/golang-gui/oksvg">oksvg</a> (SVG).</p>
     <div class="container footer-legal">
-      <a href="https://github.com/golang-gui/goui/blob/v0.8.2/LICENSE">MIT source license</a>
+      <a href="https://github.com/golang-gui/goui/blob/v0.8.5/LICENSE">MIT source license</a>
       <p><a href="https://go.dev/blog/gopher">GOUI artwork adapts the Go gopher by Renee French (CC BY 4.0).</a></p>
     </div>
   </footer>
